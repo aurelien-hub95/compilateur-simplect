@@ -10,26 +10,31 @@ char peek_char(t_lexer* lexer) {
 
 // peek_next_char(): returns the next character without advancing the position
 char peek_next_char(t_lexer* lexer) {
-
-    return '0';
+    if (lexer->pos+1>=lexer->length)
+        return '\0';
+    return lexer->source[lexer->pos+1];
 }
 
 // advance_pos(): moves forward by one character and returns it
 char advance_pos(t_lexer* lexer) {
-    char c = lexer->source[lexer->pos];
+    char c=lexer->source[lexer->pos];
     lexer->pos++;
-    if (c == '\n')
+    if (c=='\n')
         lexer->line++;
     return c;
 }
 
 // check_keyword(): checks whether a lexeme is a keyword and returns its token type
 t_token_type check_keyword(const char* lexeme) {
-    return TOKEN_EOF;
+    if (strcmp(lexeme,"let")==0)return TOKEN_LET;
+    if (strcmp(lexeme,"print")==0)return TOKEN_PRINT;
+    if (strcmp(lexeme,"if")==0)return TOKEN_IF;
+    if (strcmp(lexeme,"while")==0)return TOKEN_WHILE;
 }
 
 // scan_identifier(): scans an identifier or a keyword
 t_token* scan_identifier(t_lexer* lexer) {
+
     return NULL;
 }
 

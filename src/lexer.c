@@ -40,7 +40,19 @@ t_token* scan_identifier(t_lexer* lexer) {
 
 // scan_number(): scans an integer literal
 t_token* scan_number(t_lexer* lexer) {
-    return NULL;
+    if (!isdigit(peek_char(lexer)))
+        return NULL;
+    int start = lexer->pos;
+    while (isdigit(peek_char(lexer))) {
+        advance_pos(lexer);
+    }
+    int length=lexer->pos - start;
+    char* lexeme=malloc(length + 1);
+    strncpy(lexeme, lexer->source + start, length);
+    lexeme[length]= '\0';
+    t_token* token=create_token(TOKEN_INT, lexeme, lexer->line);
+    free(lexeme);
+    return token;
 }
 
 // scan_string(): scans a string literal

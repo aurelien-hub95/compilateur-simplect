@@ -91,78 +91,78 @@ t_token* scan_string(t_lexer* lexer) {
 
 t_token_list* tokenize(const char* source) {
     t_lexer lexer;
-    lexer.source = source;
-    lexer.length = strlen(source);
-    lexer.pos = 0;
-    lexer.line = 1;
-    t_token_list* list = create_token_list();
-    while (peek_char(&lexer) != '\0') {
-        char c = peek_char(&lexer);
+    lexer.source=source;
+    lexer.length=strlen(source);
+    lexer.pos=0;
+    lexer.line=1;
+    t_token_list* list=create_token_list();
+    while (peek_char(&lexer)!='\0') {
+        char c=peek_char(&lexer);
         if (isspace(c)) {
             advance_pos(&lexer);
         }
         else if (isalpha(c)) {
-            append_token(list, scan_identifier(&lexer));
+            append_token(list,scan_identifier(&lexer));
         }
         else if (isdigit(c)) {
-            append_token(list, scan_number(&lexer));
+            append_token(list,scan_number(&lexer));
         }
         else if (c == '"') {
-            append_token(list, scan_string(&lexer));
+            append_token(list,scan_string(&lexer));
         }
         else if (c == '=') {
-            if (peek_next_char(&lexer) == '=') {
+            if (peek_next_char(&lexer)=='=') {
                 advance_pos(&lexer);
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_EQ, "==", lexer.line));
+                append_token(list,create_token(TOKEN_EQ,"==", lexer.line));
             } else {
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_ASSIGN, "=", lexer.line));
+                append_token(list,create_token(TOKEN_ASSIGN,"=", lexer.line));
             }
         }
-        else if (c == '!') {
-            if (peek_next_char(&lexer) == '=') {
+        else if (c=='!') {
+            if (peek_next_char(&lexer)=='=') {
                 advance_pos(&lexer);
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_NEQ, "!=", lexer.line));
+                append_token(list,create_token(TOKEN_NEQ,"!=", lexer.line));
             }
         }
         else if (c == '<') {
-            if (peek_next_char(&lexer) == '=') {
+            if (peek_next_char(&lexer)=='=') {
                 advance_pos(&lexer);
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_LTE, "<=", lexer.line));
+                append_token(list,create_token(TOKEN_LTE,"<=",lexer.line));
             } else {
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_LT, "<", lexer.line));
+                append_token(list,create_token(TOKEN_LT,"<",lexer.line));
             }
         }
         else if (c == '>') {
-            if (peek_next_char(&lexer) == '=') {
+            if (peek_next_char(&lexer)=='=') {
                 advance_pos(&lexer);
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_GTE, ">=", lexer.line));
+                append_token(list,create_token(TOKEN_GTE,">=",lexer.line));
             } else {
                 advance_pos(&lexer);
-                append_token(list, create_token(TOKEN_GT, ">", lexer.line));
+                append_token(list,create_token(TOKEN_GT,">",lexer.line));
             }
         }
-        else if (c == '+') { advance_pos(&lexer); append_token(list, create_token(TOKEN_PLUS, "+", lexer.line)); }
-        else if (c == '-') { advance_pos(&lexer); append_token(list, create_token(TOKEN_MINUS, "-", lexer.line)); }
-        else if (c == '*') { advance_pos(&lexer); append_token(list, create_token(TOKEN_MULT, "*", lexer.line)); }
-        else if (c == '/') { advance_pos(&lexer); append_token(list, create_token(TOKEN_DIV, "/", lexer.line)); }
-        else if (c == '(') { advance_pos(&lexer); append_token(list, create_token(TOKEN_LPAREN, "(", lexer.line)); }
-        else if (c == ')') { advance_pos(&lexer); append_token(list, create_token(TOKEN_RPAREN, ")", lexer.line)); }
-        else if (c == '{') { advance_pos(&lexer); append_token(list, create_token(TOKEN_LBRACE, "{", lexer.line)); }
-        else if (c == '}') { advance_pos(&lexer); append_token(list, create_token(TOKEN_RBRACE, "}", lexer.line)); }
-        else if (c == ';') { advance_pos(&lexer); append_token(list, create_token(TOKEN_SEMICOLON, ";", lexer.line)); }
-        else if (c == ',') { advance_pos(&lexer); append_token(list, create_token(TOKEN_COMMA, ",", lexer.line)); }
+        else if (c=='+') { advance_pos(&lexer); append_token(list,create_token(TOKEN_PLUS,"+",lexer.line)); }
+        else if (c=='-') { advance_pos(&lexer); append_token(list,create_token(TOKEN_MINUS,"-",lexer.line)); }
+        else if (c=='*') { advance_pos(&lexer); append_token(list,create_token(TOKEN_MULT,"*",lexer.line)); }
+        else if (c=='/') { advance_pos(&lexer); append_token(list,create_token(TOKEN_DIV,"/",lexer.line)); }
+        else if (c== '(') { advance_pos(&lexer); append_token(list,create_token(TOKEN_LPAREN,"(",lexer.line)); }
+        else if (c== ')') { advance_pos(&lexer); append_token(list,create_token(TOKEN_RPAREN,")",lexer.line)); }
+        else if (c== '{') { advance_pos(&lexer); append_token(list,create_token(TOKEN_LBRACE,"{",lexer.line)); }
+        else if (c== '}') { advance_pos(&lexer); append_token(list,create_token(TOKEN_RBRACE,"}",lexer.line)); }
+        else if (c== ';') { advance_pos(&lexer); append_token(list,create_token(TOKEN_SEMICOLON,";",lexer.line)); }
+        else if (c== ',') { advance_pos(&lexer); append_token(list,create_token(TOKEN_COMMA,",",lexer.line)); }
         else {
-            char unknown[2] = {c, '\0'};
+            char unknown[2]={c,'\0'};
             advance_pos(&lexer);
-            append_token(list, create_token(TOKEN_ERROR, unknown, lexer.line));
+            append_token(list,create_token(TOKEN_ERROR, unknown,lexer.line));
         }
     }
-    append_token(list, create_token(TOKEN_EOF, "EOF", lexer.line));
+    append_token(list,create_token(TOKEN_EOF,"EOF",lexer.line));
     return list;
 }

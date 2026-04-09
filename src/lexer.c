@@ -10,12 +10,17 @@ char peek_char(t_lexer* lexer) {
 
 // peek_next_char(): returns the next character without advancing the position
 char peek_next_char(t_lexer* lexer) {
+
     return '0';
 }
 
 // advance_pos(): moves forward by one character and returns it
 char advance_pos(t_lexer* lexer) {
-    return '0';
+    char c = lexer->source[lexer->pos];
+    lexer->pos++;
+    if (c == '\n')
+        lexer->line++;
+    return c;
 }
 
 // check_keyword(): checks whether a lexeme is a keyword and returns its token type

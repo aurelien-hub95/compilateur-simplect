@@ -2,7 +2,10 @@
 
 // peek_char(): returns the current character without advancing the position
 char peek_char(t_lexer* lexer) {
-    return '0';
+    if (lexer->pos>=lexer->length) {
+        return '\0';
+    }
+    return lexer->source[lexer->pos];
 }
 
 // peek_next_char(): returns the next character without advancing the position

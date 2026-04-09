@@ -57,7 +57,22 @@ t_token* scan_number(t_lexer* lexer) {
 
 // scan_string(): scans a string literal
 t_token* scan_string(t_lexer* lexer) {
-    return NULL;
+    advance_pos(lexer);
+    int start=lexer->pos;
+    while (peek_char(lexer)!='"' && peek_char(lexer)!='\0') {
+        advance_pos(lexer);
+    }
+    if (peek_char(lexer)=='\0') {
+        return create_token(TOKEN_ERROR,"string non finie",lexer->line);
+    }
+    int length=lexer->pos-start;
+    char* lexeme =malloc(length+1);
+    strncpy(lexeme,lexer->source+start,length);
+    lexeme[length]='\0';
+    advance_pos(lexer);
+    t_token* token=create_token(TOKEN_STRING, lexeme,lexer->line);
+    free(lexeme);
+    return token;
 }
 
 t_token_list* tokenize(const char* source) {

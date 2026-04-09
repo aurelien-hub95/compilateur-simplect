@@ -35,8 +35,21 @@ t_token_type check_keyword(const char* lexeme) {
 
 // scan_identifier(): scans an identifier or a keyword
 t_token* scan_identifier(t_lexer* lexer) {
+    if (!isalpha(peek_char(lexer)))
+        return NULL;
+    int start = lexer->pos;
+    while (isalpha(peek_char(lexer))) {
+        advance_pos(lexer);
+    }
+    int length=lexer->pos-start;
+    char* lexeme=malloc(length+1);
+    strncpy(lexeme, lexer->source+start,length);
+    lexeme[length]='\0';
 
-    return NULL;
+    t_token_type type=check_keyword(lexeme);
+    t_token* token=create_token(type,lexeme,lexer->line);
+    free(lexeme);
+    return token;
 }
 
 // scan_number(): scans an integer literal
@@ -49,7 +62,7 @@ t_token* scan_number(t_lexer* lexer) {
     }
     int length=lexer->pos - start;
     char* lexeme=malloc(length + 1);
-    strncpy(lexeme, lexer->source + start, length);
+    strncpy(lexeme, lexer->source+start,length);
     lexeme[length]= '\0';
     t_token* token=create_token(TOKEN_INT, lexeme, lexer->line);
     free(lexeme);
@@ -71,7 +84,7 @@ t_token* scan_string(t_lexer* lexer) {
     strncpy(lexeme,lexer->source+start,length);
     lexeme[length]='\0';
     advance_pos(lexer);
-    t_token* token=create_token(TOKEN_STRING, lexeme,lexer->line);
+    t_token* token=create_token(TOKEN_STRING,lexeme,lexer->line);
     free(lexeme);
     return token;
 }

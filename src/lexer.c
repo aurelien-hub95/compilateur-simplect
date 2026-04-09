@@ -26,10 +26,11 @@ char advance_pos(t_lexer* lexer) {
 
 // check_keyword(): checks whether a lexeme is a keyword and returns its token type
 t_token_type check_keyword(const char* lexeme) {
-    if (strcmp(lexeme,"let")==0)return TOKEN_LET;
-    if (strcmp(lexeme,"print")==0)return TOKEN_PRINT;
-    if (strcmp(lexeme,"if")==0)return TOKEN_IF;
-    if (strcmp(lexeme,"while")==0)return TOKEN_WHILE;
+    if (strcmp(lexeme,"let")==0) return TOKEN_LET;
+    if (strcmp(lexeme,"print")==0) return TOKEN_PRINT;
+    if (strcmp(lexeme,"if")==0) return TOKEN_IF;
+    if (strcmp(lexeme,"while")==0) return TOKEN_WHILE;
+    return TOKEN_ID;
 }
 
 // scan_identifier(): scans an identifier or a keyword

@@ -37,14 +37,14 @@ t_token_type check_keyword(const char* lexeme) {
 t_token* scan_identifier(t_lexer* lexer) {
     if (!isalpha(peek_char(lexer)))
         return NULL;
-    int start = lexer->pos;
+    int debut = lexer->pos;
     while (isalpha(peek_char(lexer))) {
         advance_pos(lexer);
     }
-    int length=lexer->pos-start;
-    char* lexeme=malloc(length+1);
-    strncpy(lexeme, lexer->source+start,length);
-    lexeme[length]='\0';
+    int taille=lexer->pos-debut;
+    char* lexeme=malloc(taille+1);
+    strncpy(lexeme, lexer->source+debut,taille);
+    lexeme[taille]='\0';
 
     t_token_type type=check_keyword(lexeme);
     t_token* token=create_token(type,lexeme,lexer->line);
@@ -56,21 +56,21 @@ t_token* scan_identifier(t_lexer* lexer) {
 t_token* scan_number(t_lexer* lexer) {
     if (!isdigit(peek_char(lexer)))
         return NULL;
-    int start = lexer->pos;
+    int debut = lexer->pos;
     while (isdigit(peek_char(lexer))) {
         advance_pos(lexer);
     }
-    int length=lexer->pos - start;
-    char* lexeme=malloc(length + 1);
-    strncpy(lexeme, lexer->source+start,length);
-    lexeme[length]= '\0';
+    int taille=lexer->pos - debut;
+    char* lexeme=malloc(taille + 1);
+    strncpy(lexeme, lexer->source+debut,taille);
+    lexeme[taille]= '\0';
     t_token* token=create_token(TOKEN_INT, lexeme, lexer->line);
     free(lexeme);
     return token;
 }
 
 // scan_string(): scans a string literal
-t_token* scan_string(t_lexer* lexer) {
+t_token* scan_string(t_lexer* lexer){
     advance_pos(lexer);
     int start=lexer->pos;
     while (peek_char(lexer)!='"' && peek_char(lexer)!='\0') {
@@ -88,6 +88,7 @@ t_token* scan_string(t_lexer* lexer) {
     free(lexeme);
     return token;
 }
+
 
 t_token_list* tokenize(const char* source) {
     t_lexer lexer;
@@ -147,16 +148,36 @@ t_token_list* tokenize(const char* source) {
                 append_token(list,create_token(TOKEN_GT,">",lexer.line));
             }
         }
-        else if (c=='+') { advance_pos(&lexer); append_token(list,create_token(TOKEN_PLUS,"+",lexer.line)); }
-        else if (c=='-') { advance_pos(&lexer); append_token(list,create_token(TOKEN_MINUS,"-",lexer.line)); }
-        else if (c=='*') { advance_pos(&lexer); append_token(list,create_token(TOKEN_MULT,"*",lexer.line)); }
-        else if (c=='/') { advance_pos(&lexer); append_token(list,create_token(TOKEN_DIV,"/",lexer.line)); }
-        else if (c== '(') { advance_pos(&lexer); append_token(list,create_token(TOKEN_LPAREN,"(",lexer.line)); }
-        else if (c== ')') { advance_pos(&lexer); append_token(list,create_token(TOKEN_RPAREN,")",lexer.line)); }
-        else if (c== '{') { advance_pos(&lexer); append_token(list,create_token(TOKEN_LBRACE,"{",lexer.line)); }
-        else if (c== '}') { advance_pos(&lexer); append_token(list,create_token(TOKEN_RBRACE,"}",lexer.line)); }
-        else if (c== ';') { advance_pos(&lexer); append_token(list,create_token(TOKEN_SEMICOLON,";",lexer.line)); }
-        else if (c== ',') { advance_pos(&lexer); append_token(list,create_token(TOKEN_COMMA,",",lexer.line)); }
+        else if (c=='+') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_PLUS,"+",lexer.line));
+        }
+        else if (c=='-') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_MINUS,"-",lexer.line));
+        }
+        else if (c=='*') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_MULT,"*",lexer.line));
+        }
+        else if (c=='/') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_DIV,"/",lexer.line));
+        }
+        else if (c== '(') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_LPAREN,"(",lexer.line));
+        }
+        else if (c== ')') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_RPAREN,")",lexer.line));
+        }
+        else if (c== '{') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_LBRACE,"{",lexer.line));
+        }
+        else if (c== '}') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_RBRACE,"}",lexer.line));
+        }
+        else if (c== ';') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_SEMICOLON,";",lexer.line));
+        }
+        else if (c== ',') {
+            advance_pos(&lexer); append_token(list,create_token(TOKEN_COMMA,",",lexer.line));
+        }
         else {
             char unknown[2]={c,'\0'};
             advance_pos(&lexer);

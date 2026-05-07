@@ -126,8 +126,13 @@ void compile_expression(t_compiler* compiler) {
    ============================================ */
 
 void compile_let_statement(t_compiler* compiler) {
-    // TODO: consume TOKEN_ID, TOKEN_ASSIGN, compile_expression, TOKEN_SEMICOLON, emit OP_STORE_VAR
-    (void)compiler;
+    expect(compiler, TOKEN_ID, "Expected variable name after 'let'");
+    char* var_name = strdup(compiler->previous->lexeme);
+    expect(compiler, TOKEN_ASSIGN, "Expected '=' after variable name");
+    compile_expression(compiler);
+    expect(compiler, TOKEN_SEMICOLON, "Expected ';' after expression");
+    add_var_instruction(compiler->code, OP_STORE_VAR, var_name);
+    free(var_name);
 }
 
 void compile_print_statement(t_compiler* compiler) {

@@ -71,7 +71,7 @@ void compile_factor(t_compiler* compiler) {
 
 void compile_term(t_compiler* compiler) {
     compile_factor(compiler);
-    while (check(compiler, TOKEN_PLUS) || check(compiler, TOKEN_MINUS)) {
+    while (check(compiler, TOKEN_PLUS) || (check(compiler, TOKEN_MINUS)) {
         if (match(compiler, TOKEN_PLUS)) {
             compile_factor(compiler);
             add_simple_instruction(compiler->code, OP_ADD);
@@ -85,12 +85,12 @@ void compile_term(t_compiler* compiler) {
 
 void compile_comparison(t_compiler* compiler) {
     compile_term(compiler);
-    while (check(compiler, TOKEN_LT) || check(compiler, TOKEN_GT) ||
-           check(compiler, TOKEN_LTE) || check(compiler, TOKEN_GTE)) {
-        if (match(compiler, TOKEN_LT)) {
+    while (check(compiler,TOKEN_LT) || check(compiler,TOKEN_GT) ||
+           check(compiler,TOKEN_LTE) || check(compiler,TOKEN_GTE)) {
+        if (match(compiler,TOKEN_LT)) {
             compile_term(compiler);
-            add_simple_instruction(compiler->code, OP_LT);
-        } else if (match(compiler, TOKEN_GT)) {
+            add_simple_instruction(compiler->code,OP_LT);
+        } else if (match(compiler,TOKEN_GT)) {
             compile_term(compiler);
             add_simple_instruction(compiler->code, OP_GT);
         } else if (match(compiler, TOKEN_LTE)) {
@@ -106,13 +106,13 @@ void compile_comparison(t_compiler* compiler) {
 
 void compile_equality(t_compiler* compiler) {
     compile_comparison(compiler);
-    while (check(compiler, TOKEN_EQ) || check(compiler, TOKEN_NEQ)) {
-        if (match(compiler, TOKEN_EQ)) {
+    while (check(compiler,TOKEN_EQ) || check(compiler,TOKEN_NEQ)) {
+        if (match(compiler,TOKEN_EQ)) {
             compile_comparison(compiler);
-            add_simple_instruction(compiler->code, OP_EQ);
-        } else if (match(compiler, TOKEN_NEQ)) {
+            add_simple_instruction(compiler->code,OP_EQ);
+        } else if (match(compiler,TOKEN_NEQ)) {
             compile_comparison(compiler);
-            add_simple_instruction(compiler->code, OP_NEQ);
+            add_simple_instruction(compiler->code,OP_NEQ);
         }
     }
 }
@@ -126,23 +126,51 @@ void compile_expression(t_compiler* compiler) {
    ============================================ */
 
 void compile_let_statement(t_compiler* compiler) {
-    expect(compiler, TOKEN_ID, "Expected variable name after 'let'");
-    char* var_name = strdup(compiler->previous->lexeme);
-    expect(compiler, TOKEN_ASSIGN, "Expected '=' after variable name");
+    expect(compiler,TOKEN_ID,"Expected variable name");
+    char *name=strdup(compiler->previous->lexeme);
+    expect(compiler,TOKEN_ASSIGN,"Expected '='");
     compile_expression(compiler);
-    expect(compiler, TOKEN_SEMICOLON, "Expected ';' after expression");
-    add_var_instruction(compiler->code, OP_STORE_VAR, var_name);
-    free(var_name);
+    expect(compiler,TOKEN_SEMICOLON,"Expected ';'");
+    add_var_instruction(compiler->code,OP_STORE_VAR,name);
+    free(name);
 }
 
 void compile_print_statement(t_compiler* compiler) {
-    // TODO: consume TOKEN_LPAREN, compile expression(s), emit OP_PRINT / OP_PRINT_NO_NEWLINE
-    (void)compiler;
+    expect(compiler,TOKEN_LPAREN,"Expected '('");
+    compile_expression(compiler);
+    if(match(compiler,TOKEN_COMMA)){
+        add_simple_instruction(compiler->code,OP_PRINT_NO_NEWLINE);
+        while(1){
+            add_var_instruction(compiler->code,OP_PUSH_STR," ");
+            add_simple_instruction(compiler->code,OP_PRINT_NO_NEWLINE);
+            compile_expression(compiler);
+            if(match(compiler,TOKEN_COMMA))
+                add_simple_instruction(compiler->code,OP_PRINT_NO_NEWLINE);
+            else{
+                add_simple_instruction(compiler->code,OP_PRINT);
+                break;
+            }
+        }
+    }
+    else
+        add_simple_instruction(compiler->code,OP_PRINT);
+    expect(compiler,TOKEN_RPAREN,"Expected ')'");
+    expect(compiler,TOKEN_SEMICOLON,"Expected ';'");
 }
 
 void compile_if_statement(t_compiler* compiler) {
-    // TODO: compile condition, emit OP_JUMP_IF_FALSE placeholder, compile block, backpatch
-    (void)compiler;
+    expect(compiler,TOKEN_LPAREN,"Expected '('");
+    compile_expression(compiler);
+    expect(compiler,TOKEN_RPAREN,"Expected ')'");
+    int idx=compiler->code->count;
+    t_bytecode_instruction *jmp=malloc(sizeof(t_bytecode_instruction));
+    jmp->opcode=OP_JUMP_IF_FALSE;
+    jmp->operand=0;
+    jmp->operand_str=NULL;
+    jmp->next=NULL;
+    add_instruction(compiler->code,jmp);
+    compile_block(compiler);
+    get_instruction_at(compiler->code,idx)->operand=compiler->code->count;
 }
 
 void compile_while_statement(t_compiler* compiler) {

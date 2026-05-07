@@ -118,7 +118,7 @@ void compile_equality(t_compiler* compiler) {
 }
 
 void compile_expression(t_compiler* compiler) {
-    (void)compiler;
+    compile_equality(compiler);
 }
 
 /* ============================================

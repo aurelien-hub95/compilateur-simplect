@@ -84,6 +84,23 @@ void compile_term(t_compiler* compiler) {
 }
 
 void compile_comparison(t_compiler* compiler) {
+    compile_term(compiler);
+    while (check(compiler, TOKEN_LT) || check(compiler, TOKEN_GT) ||
+           check(compiler, TOKEN_LTE) || check(compiler, TOKEN_GTE)) {
+        if (match(compiler, TOKEN_LT)) {
+            compile_term(compiler);
+            add_simple_instruction(compiler->code, OP_LT);
+        } else if (match(compiler, TOKEN_GT)) {
+            compile_term(compiler);
+            add_simple_instruction(compiler->code, OP_GT);
+        } else if (match(compiler, TOKEN_LTE)) {
+            compile_term(compiler);
+            add_simple_instruction(compiler->code, OP_LTE);
+        } else if (match(compiler, TOKEN_GTE)) {
+            compile_term(compiler);
+            add_simple_instruction(compiler->code, OP_GTE);
+        }
+           }
     (void)compiler;
 }
 

@@ -70,6 +70,16 @@ void compile_factor(t_compiler* compiler) {
 }
 
 void compile_term(t_compiler* compiler) {
+    compile_factor(compiler);
+    while (check(compiler, TOKEN_PLUS) || check(compiler, TOKEN_MINUS)) {
+        if (match(compiler, TOKEN_PLUS)) {
+            compile_factor(compiler);
+            add_simple_instruction(compiler->code, OP_ADD);
+        } else if (match(compiler, TOKEN_MINUS)) {
+            compile_factor(compiler);
+            add_simple_instruction(compiler->code, OP_SUB);
+        }
+    }
     (void)compiler;
 }
 

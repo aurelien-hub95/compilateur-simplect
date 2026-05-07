@@ -105,7 +105,16 @@ void compile_comparison(t_compiler* compiler) {
 }
 
 void compile_equality(t_compiler* compiler) {
-    (void)compiler;
+    compile_comparison(compiler);
+    while (check(compiler, TOKEN_EQ) || check(compiler, TOKEN_NEQ)) {
+        if (match(compiler, TOKEN_EQ)) {
+            compile_comparison(compiler);
+            add_simple_instruction(compiler->code, OP_EQ);
+        } else if (match(compiler, TOKEN_NEQ)) {
+            compile_comparison(compiler);
+            add_simple_instruction(compiler->code, OP_NEQ);
+        }
+    }
 }
 
 void compile_expression(t_compiler* compiler) {

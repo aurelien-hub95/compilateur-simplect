@@ -1,6 +1,8 @@
 #include <stdio.h>
+#include "../headers/lexer.h"
+#include "../headers/token.h"
 
 int main() {
-    printf("Hello, simplCT!\n");
-    return 0;
+    const char* source1 = "let x = 42;";
+
 }

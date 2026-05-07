@@ -42,32 +42,37 @@ static void expect(t_compiler* compiler, t_token_type type, const char* message)
    ============================================ */
 
 void compile_primary(t_compiler* compiler) {
-    // TODO: handle TOKEN_INT, TOKEN_STRING, TOKEN_ID, TOKEN_LPAREN
+    if (match(compiler, TOKEN_INT)) {
+        int value = atoi(compiler->previous->lexeme);
+        add_push_instruction(compiler->code, value);
+    } else if (match(compiler, TOKEN_STRING)) {
+        add_var_instruction(compiler->code, OP_PUSH_STR, compiler->previous->lexeme);
+    } else if (match(compiler, TOKEN_ID)) {
+        add_var_instruction(compiler->code, OP_LOAD_VAR, compiler->previous->lexeme);
+    } else if (match(compiler, TOKEN_LPAREN)) {
+        compile_expression(compiler);
+        expect(compiler, TOKEN_RPAREN, "Expected ')' after expression");
+    }
     (void)compiler;
 }
 
 void compile_factor(t_compiler* compiler) {
-    // TODO: compile left operand, then loop on TOKEN_MULT / TOKEN_DIV
     (void)compiler;
 }
 
 void compile_term(t_compiler* compiler) {
-    // TODO: compile left operand, then loop on TOKEN_PLUS / TOKEN_MINUS
     (void)compiler;
 }
 
 void compile_comparison(t_compiler* compiler) {
-    // TODO: compile left operand, then loop on TOKEN_LT / TOKEN_GT / TOKEN_LTE / TOKEN_GTE
     (void)compiler;
 }
 
 void compile_equality(t_compiler* compiler) {
-    // TODO: compile left operand, then loop on TOKEN_EQ / TOKEN_NEQ
     (void)compiler;
 }
 
 void compile_expression(t_compiler* compiler) {
-    // TODO: entry point for all expressions — call compile_equality
     (void)compiler;
 }
 

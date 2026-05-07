@@ -38,7 +38,8 @@ if(ENABLE_VALIDATION_TESTS)
     foreach(TEST_FILE ${TEST_FILES})
         get_filename_component(TEST_NAME ${TEST_FILE} NAME_WE)
 
-        add_executable(${TEST_NAME} ${TEST_FILE} ${LIB_SOURCES})
+        add_executable(${TEST_NAME} ${TEST_FILE} ${LIB_SOURCES}
+                src/vm.c)
         target_include_directories(${TEST_NAME} PRIVATE ${CMAKE_SOURCE_DIR} tests)
 
         # Discover UTEST() macros in each test source.

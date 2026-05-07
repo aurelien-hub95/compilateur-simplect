@@ -57,7 +57,16 @@ void compile_primary(t_compiler* compiler) {
 }
 
 void compile_factor(t_compiler* compiler) {
-    (void)compiler;
+    compile_primary(compiler);
+    while (check(compiler, TOKEN_MULT) || check(compiler, TOKEN_DIV)) {
+        if (match(compiler, TOKEN_MULT)) {
+            compile_primary(compiler);
+            add_simple_instruction(compiler->code, OP_MUL);
+        } else if (match(compiler, TOKEN_DIV)) {
+            compile_primary(compiler);
+            add_simple_instruction(compiler->code, OP_DIV);
+        }
+    }
 }
 
 void compile_term(t_compiler* compiler) {

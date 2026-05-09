@@ -53,7 +53,6 @@ void compile_primary(t_compiler* compiler) {
         compile_expression(compiler);
         expect(compiler, TOKEN_RPAREN, "Expected ')' after expression");
     }
-    (void)compiler;
 }
 
 void compile_factor(t_compiler* compiler) {
@@ -100,7 +99,6 @@ void compile_comparison(t_compiler* compiler) {
             add_simple_instruction(compiler->code, OP_GTE);
         }
            }
-    (void)compiler;
 }
 
 void compile_equality(t_compiler* compiler) {
@@ -195,8 +193,10 @@ void compile_while_statement(t_compiler* compiler) {
 }
 
 void compile_block(t_compiler* compiler) {
-    // TODO: consume TOKEN_LBRACE, loop compile_statement until TOKEN_RBRACE, consume TOKEN_RBRACE
-    (void)compiler;
+    expect(compiler, TOKEN_LBRACE, "Expected '{'");
+    while (!check(compiler,TOKEN_RBRACE) && !check(compiler,TOKEN_EOF))
+        compile_statement(compiler);
+    expect(compiler,TOKEN_RBRACE,"Expected '}'");
 }
 
 void compile_statement(t_compiler* compiler) {

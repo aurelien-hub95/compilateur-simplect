@@ -15,7 +15,7 @@ typedef enum e_token_type {
     TOKEN_PRINT,
     TOKEN_IF,
     TOKEN_WHILE,
-    
+
     // Game-specific keywords (for future extension)
     TOKEN_ROOM,
     TOKEN_CONNECT,
@@ -97,7 +97,7 @@ void append_token(t_token_list* list, t_token* token);
 t_token_list* create_token_list();
 
 /**
- * Frees the entire token list 
+ * Frees the entire token list
  */
 void free_token_list(t_token_list* list);
 

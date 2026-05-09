@@ -71,7 +71,7 @@ void compile_factor(t_compiler* compiler) {
 
 void compile_term(t_compiler* compiler) {
     compile_factor(compiler);
-    while (check(compiler, TOKEN_PLUS) || (check(compiler, TOKEN_MINUS)) {
+    while (check(compiler, TOKEN_PLUS) || check(compiler, TOKEN_MINUS)) {
         if (match(compiler, TOKEN_PLUS)) {
             compile_factor(compiler);
             add_simple_instruction(compiler->code, OP_ADD);
@@ -80,7 +80,6 @@ void compile_term(t_compiler* compiler) {
             add_simple_instruction(compiler->code, OP_SUB);
         }
     }
-    (void)compiler;
 }
 
 void compile_comparison(t_compiler* compiler) {
@@ -174,9 +173,25 @@ void compile_if_statement(t_compiler* compiler) {
 }
 
 void compile_while_statement(t_compiler* compiler) {
-    // TODO: save loop_start, compile condition, emit OP_JUMP_IF_FALSE placeholder,
-    //       compile block, emit OP_JUMP loop_start, backpatch
-    (void)compiler;
+    int loop_start=compiler->code->count;
+    expect(compiler,TOKEN_LPAREN,"Expected '('");
+    compile_expression(compiler);
+    expect(compiler,TOKEN_RPAREN,"Expected ')'");
+    int idx=compiler->code->count;
+    t_bytecode_instruction *jmp=malloc(sizeof(t_bytecode_instruction));
+    jmp->opcode=OP_JUMP_IF_FALSE;
+    jmp->operand=0;
+    jmp->operand_str=NULL;
+    jmp->next=NULL;
+    add_instruction(compiler->code,jmp);
+    compile_block(compiler);
+    t_bytecode_instruction *back=malloc(sizeof(t_bytecode_instruction));
+    back->opcode=OP_JUMP;
+    back->operand=loop_start;
+    back->operand_str=NULL;
+    back->next=NULL;
+    add_instruction(compiler->code,back);
+    get_instruction_at(compiler->code,idx)->operand=compiler->code->count;
 }
 
 void compile_block(t_compiler* compiler) {

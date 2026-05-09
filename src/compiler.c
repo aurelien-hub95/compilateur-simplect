@@ -200,8 +200,23 @@ void compile_block(t_compiler* compiler) {
 }
 
 void compile_statement(t_compiler* compiler) {
-    // TODO: dispatch to the right compile_*_statement based on the current token
-    (void)compiler;
+    if(match(compiler,TOKEN_LET))
+        compile_let_statement(compiler);
+    else if (match(compiler, TOKEN_IF))
+        compile_if_statement(compiler);
+    else if(match(compiler,TOKEN_WHILE))
+        compile_while_statement(compiler);
+    else if (match(compiler, TOKEN_PRINT))
+        compile_print_statement(compiler);
+    else if(check(compiler,TOKEN_ID)){
+        advance(compiler);
+        char *name=strdup(compiler->previous->lexeme);
+        expect(compiler,TOKEN_ASSIGN,"Expected '='");
+        compile_expression(compiler);
+        expect(compiler, TOKEN_SEMICOLON, "Expected ';'");
+        add_var_instruction(compiler->code,OP_STORE_VAR,name);
+        free(name);
+    }
 }
 
 /* ============================================

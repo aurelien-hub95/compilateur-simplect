@@ -155,41 +155,26 @@ void compile_print_statement(t_compiler* compiler) {
     expect(compiler,TOKEN_SEMICOLON,"Expected ';'");
 }
 
-void compile_if_statement(t_compiler* compiler) {
+void compile_if_statement(t_compiler* compiler){
     expect(compiler,TOKEN_LPAREN,"Expected '('");
     compile_expression(compiler);
-    expect(compiler,TOKEN_RPAREN,"Expected ')'");
-    int idx=compiler->code->count;
-    t_bytecode_instruction *jmp=malloc(sizeof(t_bytecode_instruction));
-    jmp->opcode=OP_JUMP_IF_FALSE;
-    jmp->operand=0;
-    jmp->operand_str=NULL;
-    jmp->next=NULL;
-    add_instruction(compiler->code,jmp);
+    expect(compiler, TOKEN_RPAREN,"Expected ')'");
+    int index = compiler->code->count;
+    add_instruction(compiler->code,create_instruction(OP_JUMP_IF_FALSE,0,NULL));
     compile_block(compiler);
-    get_instruction_at(compiler->code,idx)->operand=compiler->code->count;
+    get_instruction_at(compiler->code,index)->operand = compiler->code->count;
 }
 
-void compile_while_statement(t_compiler* compiler) {
+void compile_while_statement(t_compiler* compiler){
     int loop_start=compiler->code->count;
-    expect(compiler,TOKEN_LPAREN,"Expected '('");
+    expect(compiler, TOKEN_LPAREN,"Expected '('");
     compile_expression(compiler);
     expect(compiler,TOKEN_RPAREN,"Expected ')'");
-    int idx=compiler->code->count;
-    t_bytecode_instruction *jmp=malloc(sizeof(t_bytecode_instruction));
-    jmp->opcode=OP_JUMP_IF_FALSE;
-    jmp->operand=0;
-    jmp->operand_str=NULL;
-    jmp->next=NULL;
-    add_instruction(compiler->code,jmp);
+    int index = compiler->code->count;
+    add_instruction(compiler->code,create_instruction(OP_JUMP_IF_FALSE, 0,NULL));
     compile_block(compiler);
-    t_bytecode_instruction *back=malloc(sizeof(t_bytecode_instruction));
-    back->opcode=OP_JUMP;
-    back->operand=loop_start;
-    back->operand_str=NULL;
-    back->next=NULL;
-    add_instruction(compiler->code,back);
-    get_instruction_at(compiler->code,idx)->operand=compiler->code->count;
+    add_instruction(compiler->code, create_instruction(OP_JUMP,loop_start,NULL));
+    get_instruction_at(compiler->code, index)->operand=compiler->code->count;
 }
 
 void compile_block(t_compiler* compiler) {
@@ -229,9 +214,11 @@ t_bytecode* compile(t_token_list* tokens) {
     compiler.current=tokens->head;
     compiler.previous=NULL;
     compiler.code=create_bytecode();
+    compiler.had_error=0;
     while (!check(&compiler,TOKEN_EOF))
         compile_statement(&compiler);
     add_simple_instruction(compiler.code,OP_HALT);
     if(compiler.had_error)
         return NULL;
+    return compiler.code;
 }

@@ -1,0 +1,18 @@
+let u = 27;
+let etapes = 0;
+let i = 0;
+let parite = 0;
+print(i, u);
+while (u != 1) {
+    parite = u - (u / 2) * 2;
+    if (parite == 0) {
+        u = u / 2;
+    }
+    if (parite != 0) {
+        u = u * 3 + 1;
+    }
+    etapes = etapes + 1;
+    i = i + 1;
+    print(i, u);
+}
+print(etapes);

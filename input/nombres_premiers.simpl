@@ -1,0 +1,19 @@
+let n = 2;
+let d = 2;
+let premier = 1;
+let reste = 0;
+while (n <= 20) {
+    d = 2;
+    premier = 1;
+    while (d < n) {
+        reste = n - (n / d) * d;
+        if (reste == 0) {
+            premier = 0;
+        }
+        d = d + 1;
+    }
+    if (premier == 1) {
+        print(n);
+    }
+    n = n + 1;
+}

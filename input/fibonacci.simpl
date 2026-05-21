@@ -1,0 +1,13 @@
+let a = 1;
+let b = 1;
+let i = 2;
+let n = 10;
+print(a);
+print(b);
+while (i < n) {
+    let c = a + b;
+    print(c);
+    let a = b;
+    let b = c;
+    let i = i + 1;
+}

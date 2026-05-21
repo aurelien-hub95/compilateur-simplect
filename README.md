@@ -66,3 +66,48 @@ L'ensemble du code a été écrit et compris par les trois membres du groupe.
 ## Bugs connus et limitations
 
 Aucun bug connu. Les 61 tests passent avec succès.
+---
+
+# Partie 3 – Soutenance
+
+## Présentation
+
+simplCT est un compilateur pour un mini-langage de programmation développé dans le cadre
+du module TI202. Il prend en entrée un fichier source `.simpl` et produit du bytecode
+exécuté par une machine virtuelle à pile. Le langage supporte les variables entières,
+les expressions arithmétiques, les conditions et les boucles.
+
+## Architecture
+
+Lecture → Tokenisation (lexer.c) → Compilation (compiler.c) → Exécution (VM)
+
+- `lexer.c` : lit le source caractère par caractère et produit une liste chaînée de tokens
+- `compiler.c` : parcourt les tokens et émet les instructions bytecode correspondantes
+- Les modules `token`, `bytecode`, `environment` et `vm` sont fournis
+
+## Répartition du travail
+
+| Partie | Responsable |
+|---|---|
+| `lexer.c` — analyse lexicale | Vermeren Louis |
+| `compiler.c` — expressions | Marsaud Maxime |
+| `compiler.c` — instructions (`let`, `print`, `if`, `while`) | Rigault Aurélien |
+
+## Programmes de démonstration
+
+Deux programmes sont disponibles dans `input/` :
+- `pgcd.simpl` — calcule le PGCD de 48 et 36 (résultat attendu : 12)
+- `fibonacci.simpl` — affiche les 10 premiers termes de Fibonacci (1 1 2 3 5 8 13 21 34 55)
+
+Pour lancer :
+
+cmake --build cmake-build-debug
+
+.\cmake-build-debug\simplct.exe input\pgcd.simpl
+
+## Bugs connus et limitations
+
+- Variables limitées aux entiers inférieurs à 1000 (contrainte du module `environment`)
+- Pas de gestion de la division par zéro
+- Pas de fonctions ni de tableaux
+- Les fichiers `.simpl` doivent être encodés en ASCII
